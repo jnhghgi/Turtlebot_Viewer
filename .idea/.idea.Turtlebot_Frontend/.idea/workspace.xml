@@ -5,7 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3ff1ef64-d76b-4677-adc2-ee544c47fa62" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Turtlebot_Frontend/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Turtlebot_Frontend/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Turtlebot_Frontend/api.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Turtlebot_Frontend/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Turtlebot_Frontend/.idea/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.Turtlebot_Frontend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Turtlebot_Frontend/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Turtlebot_Frontend/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/Turtlebot_Frontend/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Turtlebot_Frontend/MainWindow.axaml" beforeDir="false" afterPath="$PROJECT_DIR$/Turtlebot_Frontend/MainWindow.axaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Turtlebot_Frontend/MainWindow.axaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Turtlebot_Frontend/MainWindow.axaml.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,6 +36,9 @@
     "accountId": "66d1a450-adb0-44fe-aaee-bb3c6a60d497"
   }
 }]]></component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Turtlebot_Frontend/api.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo"><![CDATA[{
   "associatedIndex": 6,
@@ -94,6 +103,8 @@
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+    <MESSAGE value="git init" />
+    <option name="LAST_COMMIT_MESSAGE" value="git init" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -1,9 +1,99 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:local="using:Turtlebot_Frontend"
         x:Class="Turtlebot_Frontend.MainWindow"
-        Title="Turtlebot_Frontend">
-    Welcome to Avalonia!
+        Title="Turtlebot Viewer"
+        Width="1200" Height="760" MinWidth="850" MinHeight="500"
+        RequestedThemeVariant="Dark"
+        Background="#121212">
+
+    <Window.Styles>
+        <Style Selector="TextBlock.heading">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="Margin" Value="20,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.line">
+            <Setter Property="BorderBrush" Value="#55FFFFFF" />
+        </Style>
+        <Style Selector="Border.card">
+            <Setter Property="BorderBrush" Value="#88FFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="Padding" Value="16" />
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="230,200,*" RowDefinitions="80,*">
+
+        <!-- Header -->
+        <Border Grid.Column="0" Classes="line" BorderThickness="0,0,1,1">
+            <TextBlock Classes="heading" Text="Sessions" />
+        </Border>
+        <Border Grid.Column="1" Classes="line" BorderThickness="0,0,1,1">
+            <TextBlock Classes="heading" Text="Maps" />
+        </Border>
+        <Border Grid.Column="2" Classes="line" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="30,0"
+                        HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button Content="Reload" Click="OnReload" />
+                <ComboBox x:Name="RobotBox" Width="220" PlaceholderText="Robot"
+                          SelectionChanged="OnRobotChanged">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="local:Robot">
+                            <TextBlock Text="{Binding Name}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <!-- Session column -->
+        <Border Grid.Row="1" Grid.Column="0" Classes="line" BorderThickness="0,0,1,0">
+            <ListBox x:Name="SessionList" Background="Transparent"
+                     SelectionChanged="OnSessionChanged">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:MapSession">
+                        <StackPanel Margin="4">
+                            <TextBlock Text="{Binding Title}" FontSize="16" />
+                            <TextBlock Text="{Binding Subtitle}" FontSize="12" Opacity="0.6" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <!-- Map column -->
+        <Border Grid.Row="1" Grid.Column="1" Classes="line" BorderThickness="0,0,1,0">
+            <ListBox x:Name="MapList" Background="Transparent"
+                     SelectionChanged="OnMapChanged">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:RobotMap">
+                        <StackPanel Margin="4">
+                            <TextBlock Text="{Binding Name}" FontSize="16" />
+                            <TextBlock Text="{Binding Methode}" FontSize="12" Opacity="0.6" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <!-- Map picture and info -->
+        <Grid Grid.Row="1" Grid.Column="2" RowDefinitions="*,Auto" Margin="40,24">
+            <Border Classes="card">
+                <Grid>
+                    <Image x:Name="MapImage" Stretch="Uniform"
+                           RenderOptions.BitmapInterpolationMode="None" />
+                    <TextBlock x:Name="MessageText" Text="Loading..." TextWrapping="Wrap"
+                               TextAlignment="Center" Opacity="0.7"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+            <Border Grid.Row="1" Classes="card" Margin="0,20,0,0" MinHeight="100">
+                <SelectableTextBlock x:Name="InfoText" TextWrapping="Wrap" LineHeight="24"
+                                     HorizontalAlignment="Center" VerticalAlignment="Center"
+                                     Text="More info about the map" />
+            </Border>
+        </Grid>
+    </Grid>
 </Window>
