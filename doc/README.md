@@ -2,7 +2,7 @@
 
 To start the Programm 
 ```
-TURTLE_KEY="sigma" dotnet run --project Turtlebot_Frontend
+TURTLE_KEY="<YourAPIKey>" dotnet run --project Turtlebot_Frontend
 ```
 ###### Sketch:
 ![alt text](images/image.png)
